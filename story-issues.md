@@ -14,7 +14,7 @@ some reason" structure fits; sometimes it doesn't.
 
 **Scenario** — A paragraph that starts from the world as it is right
 now (no assumed prior state unless it was established by an earlier
-story). Uses named people from the actual team, concrete artifacts
+story). Uses persona names, concrete artifacts
 (PR #42, `boot()`), and present tense.
 
 **Acceptance Tests** — Numbered (AT1, AT2, ...). Each is a sequence of
