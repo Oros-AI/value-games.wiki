@@ -1,7 +1,7 @@
 # Milestones (with OCap Architecture)
 
 > *This is a draft of milestones for the Oros Governance Engine, structured
-> around the [Endo object-capability architecture](gov-arch-w-ocaps.md). When
+> around the [Endo object-capability architecture](gov-arch-w-ocaps). When
 > the milestone structure stabilizes, each section should become a GitHub
 > milestone; each story and design issue link should become a GitHub issue with
 > the appropriate label.*
@@ -62,7 +62,7 @@ rights and protections:
   the governance system must track what strings are attached.
 
 Following the architecture's
-[facet pattern](gov-arch-w-ocaps.md#capability-patterns-for-governance), each
+[facet pattern](gov-arch-w-ocaps#capability-patterns-for-governance), each
 stakeholder gets a **facet** tailored to their relationship:
 
 - A developer holds a `claimBounty()` capability and a `submitPR()` capability
@@ -150,14 +150,14 @@ Activities: #1, #3, #2 again. Someone posts a task with a CONTRIB reward
   (taken from escrow), someone completes it, someone approves it, attribution
   fires. CONTRIB value makes the escrow real — posting a task commits real
   resources. This exercises the architecture's
-  [ERTP value layer](gov-arch-w-ocaps.md#value-ertp).
+  [ERTP value layer](gov-arch-w-ocaps#value-ertp).
 
 ### M2: Multiple Stewards (Month 4–6)
 Activities: #4, #5, #7. A lead steward appoints domain stewards, they appoint
   reviewers. Delegation controls who can authorize payouts; revocation is an
   economic control. The state view shows authority and balances. Revocation
   uses the architecture's CareTaker pattern, and attributed delegation chains
-  use its [Horton audit layer](gov-arch-w-ocaps.md#audit-horton).
+  use its [Horton audit layer](gov-arch-w-ocaps#audit-horton).
 
 ### M3: Trust & Community (Month 7–10)
 Activities: #6, #9. Peer endorsements, events, contributor spotlights. The
