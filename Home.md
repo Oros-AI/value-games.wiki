@@ -1,6 +1,10 @@
+The [Vision Story](vision-story) defines the intended outcome for the Oros
+Governance Engine and sets its near-term boundaries. [Stories](story-issues)
+defines the shared format and conventions for expressing that vision as
+customer-visible, testable increments.
+
 The [[Milestones|value-stakeholders-milestones]] turn stakeholder goals into a
-[story-driven](StoryTellingAndTestCases) roadmap for the Oros Governance
-Engine. The
+[story-driven](story-issues) roadmap. The
 [[Governance Architecture with Endo Object Capabilities|gov-arch-w-ocaps]]
 explains how that roadmap can be implemented with explicit, delegable, and
 revocable authority.
