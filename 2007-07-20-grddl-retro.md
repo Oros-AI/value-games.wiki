@@ -1,9 +1,10 @@
----
+```yaml
 subject: "GRDDL schedule, in retrospect; life-after-REC thoughts"
 from: "Dan Connolly <connolly@w3.org>"
 date: 2007-07-20T20:27:51-05:00
 to: "W3C SW Coordination Group <w3c-semweb-cg@w3.org>"
----
+```
+
 The more I think about the GRDDL WG process vs stuff
 like the HTML WG and even the TAG, the more I like it.
 It was a small, productive group. I didn't think
@@ -88,12 +89,4 @@ post-REC deployment stuff from here on out.
 
 Dan Connolly, W3C http://www.w3.org/People/Connolly/
 
-| | Date (est) | Weeks (est) | Cum (est) | Date (charter) | Weeks (charter) | Cum (charter) | Date (actual) | Weeks (actual) | Cum (actual) | Err | Slip |
-|:---|---|--:|--:|---|---:|--:|---|---:|--:|--:|--:|--:|
-| activity proposal | 2005-08-12 |  |  | 2006-05-17 |  |  | 2006-05-17 |  |  |  |  |
-| director's decision/CFP | 2005-09-12 |     4.4 |  | 2006-07-14 |     8.3 |  | 2006-07-14 |     8.3 |  |  |  |
-| 1st telcon | 2005-09-14 |     0.3 |     0.3 | 2006-07-31 |     2.4 |     2.4 | 2006-08-09 |     3.7 |     3.7 |     1.5 |     1.3 |
-| last call | 2005-11-01 |     6.9 |     7.1 | 2006-11-30 |    17.4 |    19.9 | 2007-03-02 |    29.3 |    33.0 |     1.7 |    13.1 |
-| CR | 2005-12-01 |     4.3 |    11.4 | 2006-12-31 |     4.4 |    24.3 | 2007-05-02 |     8.7 |    41.7 |     2.0 |    17.4 |
-| PR | 2006-04-01 |    17.3 |    28.7 | 2006-12-31 |     0.0 |    24.3 | 2007-07-16 |    10.7 |    52.4 |  |    28.1 |
-| REC | 2006-05-15 |     6.3 |    35.0 | 2007-03-31 |    12.9 |    37.1 | 2007-09-14 |     8.6 |    61.0 |     0.7 |    23.9 |
+[grddl-schedule.csv](https://gist.github.com/dckc/36a1aa2b837a060713ec594a32f26951#file-grddl-schedule-csv)
