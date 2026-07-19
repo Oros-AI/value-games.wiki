@@ -34,7 +34,7 @@ prescribe a solution.
 - **Use personas, not real people's names.** Stories may be public and
   collaborators have not all agreed to participate. `Alex` (Lead
   Steward), `Dr. Rivera` (Clinical Domain Steward), `Sam`
-  (Contributor) — not `Dominique`, `Hanieh`, `Chime`.
+  (Contributor).
 
   Personas are reused across stories so readers learn who's who.
 - **Authorization is tested in both directions.** The happy path works.
