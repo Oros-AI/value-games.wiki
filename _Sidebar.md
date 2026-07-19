@@ -2,6 +2,8 @@
 
 * [[Home]]
 * Governance
+  * [[Vision Story|vision-story]]
+  * [[Stories|story-issues]]
   * [[Milestones|value-stakeholders-milestones]]
   * [[Governance Architecture with Endo Object Capabilities|gov-arch-w-ocaps]]
   * [[IBIS]]
