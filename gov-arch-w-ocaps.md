@@ -3,11 +3,14 @@
 ## Core thesis
 
 Authority *is* a reference. A steward *holds* a capability — an unforgeable
-Endo object reference — not a database role flag. Handing someone authority
-means passing them a reference. Revocable authority is handed out through a
-CareTaker wrapper; revoking it disables the wrapper's target so that all later
-calls through that wrapper fail. Merely dropping a local reference does not
-revoke copies held elsewhere.
+Endo object reference — not a database role flag. This is the Dr. SES model of
+[object references as electronic rights](dr-ses). Handing someone authority
+means passing them a [Remotable](remotable) reference. Revocable authority is
+handed out through a
+[CareTaker](https://github.com/dckc/awesome-ocap/wiki/CareTaker) wrapper;
+revoking it disables the wrapper's target so that all later calls through that
+wrapper fail. Merely dropping a local reference does not revoke copies held
+elsewhere.
 
 ## Layers
 
@@ -39,12 +42,12 @@ bottom-up, then exercise them top-down.
 
 | OCap pattern | Governance use |
 |---|---|
-| **Facet** — restricted interface | Steward role that can only review, not appoint |
-| **CareTaker** — revocable wrapper | Revoke a delegation; downstream calls fail |
-| **Sealer/Unsealer** — attestation | Gift-wrap identity attribution (Horton) |
-| **Petname** — local, personal name | "my domain steward" not "Alice's DN" |
-| **Synergy** — combine designation + bearer token | GitHub username + OAuth → `mergePR()` session |
-| **Bearer token** — unguessable URL is the capability | Charlie URL bootstrap, session cookie |
+| **[Facet](https://github.com/dckc/awesome-ocap/wiki/Facet)** — restricted interface | Steward role that can only review, not appoint |
+| **[CareTaker](https://github.com/dckc/awesome-ocap/wiki/CareTaker)** — revocable wrapper | Revoke a delegation; downstream calls fail |
+| **[Sealer/Unsealer](https://github.com/dckc/awesome-ocap/wiki/SealerUnsealer)** — attestation | Gift-wrap identity attribution (Horton) |
+| **[Petname](https://github.com/dckc/awesome-ocap/wiki/PetNames)** — local, personal name | "my domain steward" not "Alice's DN" |
+| **[Synergy](https://github.com/dckc/awesome-ocap/wiki/Synergy)** — combine designation + bearer token | GitHub username + OAuth → `mergePR()` session |
+| **Bearer token** — unguessable URL is the capability | Charlie URL bootstrap, session cookie; see [Magic Link](https://github.com/dckc/awesome-ocap/wiki/Magic-Link) and [Pre-Signed URLs](https://github.com/dckc/awesome-ocap/wiki/Pre%E2%80%90Signed-URLs) |
 
 All authority in the system is a capability — including external accounts.
 A GitHub session is a bearer capability for `mergePR()`, `pushCommit()`, etc.
@@ -54,12 +57,12 @@ a Charlie URL: you're sending a capability reference through an existing
 bearer channel.
 
 For background, see
-[[Capability Patterns and Endo|capability-patterns-and-endo]].
+[Capability Patterns and Endo](capability-patterns-and-endo).
 
 ## Audit (Horton)
 
 Ocap systems are anonymous by default — a reference carries no "who."
-[[Horton|horton-audit]] adds attribution by
+[Horton](horton-audit) adds attribution by
 interposing proxy/stub pairs between mutually suspicious parties. Each proxy
 logs outgoing messages tagged with the sender's identity; each stub logs
 incoming messages tagged with the recipient's. Sealer/unsealer gift-wrapping
@@ -70,12 +73,14 @@ between every pair of steward roles.
 
 ## Value (ERTP)
 
-Contribution attribution, bounty escrow, and treasury operations all use ERTP
-— the same ocap discipline applied to digital assets. ERTP purses are governed
-by capability references: a DepositFacet (widely shareable) lets anyone deposit;
-the Purse itself (closely held) is needed to withdraw.
+Contribution attribution, bounty escrow, and treasury operations all use
+[ERTP](ertp) — the same ocap discipline applied to digital assets. ERTP purses
+are governed by capability references: a DepositFacet (widely shareable) lets
+anyone deposit; the Purse itself (closely held) is needed to withdraw.
 
-An initial implementation can build on the existing ertp-ledgerguise layer
+This makes bounty escrow a [smart contract](smart-contract): software-enforced
+rights exchange among parties that may not otherwise trust each other. An
+initial implementation can build on the existing ertp-ledgerguise layer
 (GnuCash-backed ERTP), then upgrade to full Endo ERTP with real purses and
 mints.
 
@@ -107,8 +112,8 @@ pattern:
 Bob's ability to *read the message at his mailbox* is the proof. No PKI, no
 OAuth ceremony — the mailbox session capability is the authentication.
 
-Over time, petnames accumulate: "bob's governance cap" is a local label we
-assign after the hand-off. See
+Over time, [petnames](pet-daemon) accumulate: "bob's governance cap" is a local
+label we assign after the hand-off. See
 [petnames in awesome-ocap](https://github.com/dckc/awesome-ocap/wiki/PetNames).
 
 ### Charlie URL pattern
@@ -127,7 +132,7 @@ the payload inside that message.
 
 Two stores:
 
-- **Endo pet daemon formula graph** — immutably records governance events
+- **[Endo pet daemon](pet-daemon) formula graph** — immutably records governance events
   (appointments, delegations, attributions). Content-addressed SHA-512 DAG.
   Source of truth.
 - **GnuCash SQLite** — double-entry ledger for balances. Derived view of
