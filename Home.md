@@ -1,5 +1,6 @@
 The [[Milestones|value-stakeholders-milestones]] turn stakeholder goals into a
-story-driven roadmap for the Oros Governance Engine. The
+[story-driven](StoryTellingAndTestCases) roadmap for the Oros Governance
+Engine. The
 [[Governance Architecture with Endo Object Capabilities|gov-arch-w-ocaps]]
 explains how that roadmap can be implemented with explicit, delegable, and
 revocable authority.
