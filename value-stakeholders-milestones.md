@@ -110,7 +110,7 @@ Activity: #2. Existing story: code-merge-attribution. Bootstrap minting
 **Consumers:** Lead steward (bootstrap principal)
 **Producers:** Dev team, including Principal Architect
 
-- [story/code-merge-attribution](story/code-merge-attribution.md)
+- [story/issue-14-award-a-contrib-nft-for-a-merged-pr](../issues/story/issue-14-award-a-contrib-nft-for-a-merged-pr.md) ([GH #14](https://github.com/dckc/vattr97/issues/14))
   > The governance decision happens on GitHub: a PR is reviewed, approved by a
   > maintainer, and merged. The NFT adds attribution that GitHub doesn't provide
   > — quantified value recorded in a double-entry ledger.
@@ -121,9 +121,9 @@ Activity: #2. Existing story: code-merge-attribution. Bootstrap minting
   > Note: "1 CONTRIB per merged PR" is a bootstrap convention chosen by the
   > lead steward, not a final policy. The mint capability is held by the
   > script; M4 will govern who holds it and under what rules.
-  - [design/nft-in-gnucash](design/nft-in-gnucash.md) — slot-level encoding for
+  - [design/issue-15-storing-a-copy-set-nft-in-gnucash](../issues/design/issue-15-storing-a-copy-set-nft-in-gnucash.md) ([GH #15](https://github.com/dckc/vattr97/issues/15)) — slot-level encoding for
     COPY_SET NFT metadata (PR URL, git hash, etc.) in GnuCash's slots table
-  - [design/persistence](design/persistence.md) — ? where to store governance
+  - [design/issue-16-persistence-for-governance-records](../issues/design/issue-16-persistence-for-governance-records.md) ([GH #16](https://github.com/dckc/vattr97/issues/16)) — ? where to store governance
     records (checkpoints, attribution events, appointments)? Positions: Endo pet
     daemon formula graph (preferred), GnuCash slots table, flat JSON file.
     Sprint 0 fallback: flat file
