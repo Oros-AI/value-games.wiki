@@ -1,4 +1,4 @@
----
+```yaml
 title: StoryTellingAndTestCases – gpc-informatics
 source: https://web.archive.org/web/20220602162232/https://informatics.gpcnetwork.org/trac/Project/wiki/StoryTellingAndTestCases
 author: Dan Connolly
@@ -12,7 +12,8 @@ tags:
   - research
   - health
   - data
----
+```
+
 A great way to start [SoftwareDev](https://web.archive.org/web/20220602162232/https://informatics.gpcnetwork.org/trac/Project/wiki/SoftwareDev) is telling stories, and a great way to know when you're finished is when you have a corresponding suite of tests.
 
 For example, for the patient and fact count ticket ([#1](https://web.archive.org/web/20220602162232/https://informatics.gpcnetwork.org/trac/Project/ticket/1 "#1: enhancement: patient, fact counts for i2b2 concepts at GPC sites (closed: fixed)")) that resulted in babel, the stories we had in mind (but didn't manage to write down) were something like:
