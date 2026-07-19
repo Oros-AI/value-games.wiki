@@ -30,7 +30,7 @@ The paper establishes the foundational architecture that Endo inherits:
 
 The paper calls Dr. SES "a progress report" — Endo is the production realization of that vision, replacing Ken with modern persistence and OCapN for inter-process capability transport.
 
-See [[dr-ses-section-3|Section 3: Toward Distributed Electronic Rights]] for the paper's detailed comparison of governance, property rights, object capabilities, and money.
+See [Section 3: Toward Distributed Electronic Rights](dr-ses-section-3) for the paper's detailed comparison of governance, property rights, object capabilities, and money.
 
 ## Key Quote
 

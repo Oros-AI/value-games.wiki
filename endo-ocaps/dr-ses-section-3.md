@@ -2,7 +2,7 @@
 
 **Source:** Section 3 (pp. 10–12) of [Distributed Electronic Rights in JavaScript](https://papers.agoric.com/assets/pdf/papers/distributed-electronic-rights-in-javascript.pdf), Miller, Van Cutsem, and Tulloh (ESOP 2013).
 
-Parent page: [[dr-ses|Dr. SES]]
+Parent page: [Dr. SES](dr-ses)
 
 ## Object References as Rights
 
