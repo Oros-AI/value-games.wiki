@@ -1,9 +1,10 @@
 # Milestones (with OCap Architecture)
 
 > *This is a draft of milestones for the Oros Governance Engine, structured
-> around Endo object-capability architecture. When the milestone structure
-> stabilizes, each section should become a GitHub milestone; each story and
-> design issue link should become a GitHub issue with the appropriate label.*
+> around the [Endo object-capability architecture](gov-arch-w-ocaps.md). When
+> the milestone structure stabilizes, each section should become a GitHub
+> milestone; each story and design issue link should become a GitHub issue with
+> the appropriate label.*
 
 ---
 
@@ -24,12 +25,14 @@ This means every milestone has economic consequences:
 - **M3** the trust graph affects who can approve value flow.
 - **M4** meta-governance sets monetary policy: minting rules, exchange rates,
   treasury backing, cash-out terms.
-- **M5** (out of scope) patient data-access capabilities are architecturally
-  provided for but not implemented in this project.
+- **M5** (out of scope) patient data-access capabilities are consistent with
+  the architecture but are not implemented in this project.
 
-The capability model gives structural safety: every operation follows a stated
-contract enforced by the program itself. There is no "admin override" — no
-backdoor that bypasses the rules.
+The capability model gives structural safety: every operation exposed by the
+governance API follows a stated contract enforced by the program itself. The API
+provides no application-level admin override. Deployment administrators may
+retain out-of-band powers; these must be minimized, audited, and treated as part
+of the trusted computing base.
 
 ---
 
@@ -58,7 +61,9 @@ rights and protections:
   its own constraints (restricted grant, program-related investment, equity);
   the governance system must track what strings are attached.
 
-Each stakeholder gets a **facet** tailored to their relationship:
+Following the architecture's
+[facet pattern](gov-arch-w-ocaps.md#capability-patterns-for-governance), each
+stakeholder gets a **facet** tailored to their relationship:
 
 - A developer holds a `claimBounty()` capability and a `submitPR()` capability
   — but no `approveGrantCycle()` capability.
@@ -98,9 +103,22 @@ which activities become practical for real community members, in what order.
    qualifies as a steward, what quality standards apply, how to add new roles?"
 9. **Build the community** — "Let's run a hackathon, publish a newsletter,
    celebrate a contributor milestone, welcome new people."
-10. **Access and protect data** — *Out of scope for this project; architecturally
-    provided for.* "Can I use this dataset for my research?"
+10. **Access and protect data** — *Out of scope for this project; consistent
+    with the architecture.* "Can I use this dataset for my research?"
     "Has my consent been respected?"
+
+### TODO: Make the bottom-up build order explicit
+
+- Map every milestone to its persistence, capability/value, audit, and UI layer
+  dependencies.
+- Schedule the transition from the flat-file fallback to the pet daemon formula
+  graph.
+- Specify where full Endo ERTP purses and mints become prerequisites for real
+  escrow and treasury operations.
+- Schedule Horton interposition before milestones depend on attributed
+  delegation chains.
+- Schedule the governance state view and other UI needed to exercise each slice
+  top-down.
 
 ### Sprint 0: First Attribution (2 weeks)
 Activity: #2. Existing story: code-merge-attribution. Bootstrap minting
@@ -131,12 +149,15 @@ Activity: #2. Existing story: code-merge-attribution. Bootstrap minting
 Activities: #1, #3, #2 again. Someone posts a task with a CONTRIB reward
   (taken from escrow), someone completes it, someone approves it, attribution
   fires. CONTRIB value makes the escrow real — posting a task commits real
-  resources.
+  resources. This exercises the architecture's
+  [ERTP value layer](gov-arch-w-ocaps.md#value-ertp).
 
 ### M2: Multiple Stewards (Month 4–6)
 Activities: #4, #5, #7. A lead steward appoints domain stewards, they appoint
   reviewers. Delegation controls who can authorize payouts; revocation is an
-  economic control. The state view shows authority and balances.
+  economic control. The state view shows authority and balances. Revocation
+  uses the architecture's CareTaker pattern, and attributed delegation chains
+  use its [Horton audit layer](gov-arch-w-ocaps.md#audit-horton).
 
 ### M3: Trust & Community (Month 7–10)
 Activities: #6, #9. Peer endorsements, events, contributor spotlights. The
@@ -151,5 +172,6 @@ Activity: #8. Monetary policy: who holds the mint capability, under what
 
 ### M5: Data Access & Consent — *Out of scope for this project*
 Activity: #10. Patient consent capabilities, researcher data-use protocols,
-  privacy-scoped audit. These capabilities exist in the architecture
-  (facet matrix, capability patterns) but are not implemented in this project.
+  privacy-scoped audit. These capabilities are consistent with the
+  architecture's facet, revocation, and audit patterns but are not implemented
+  in this project.
