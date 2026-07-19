@@ -13,6 +13,7 @@ way to turn approved stories and designs into tested, reviewable changes.
   * [[Capability Patterns and Endo|capability-patterns-and-endo]] · [[Dr. SES|dr-ses]] · [[ERTP|ertp]] · [[Horton audit|horton-audit]] · [[Pet Dæmon|pet-daemon]] · [[Remotable|remotable]] · [[Smart contracts|smart-contract]]
 * **gpc-dev/**
   * [[Storytelling and test cases|StoryTellingAndTestCases]]
+  * [Setting up project tracking with Trac, hg, and a little help from my friends on freenode](https://www.madmode.com/2010/08/setting-up-project-tracking-with-trac.html)
 * **rchain-dbr/**
   * [[RChain DBR retrospective|rchain-dbr-retro]]
 * **w3c/**
