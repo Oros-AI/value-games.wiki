@@ -61,7 +61,7 @@ For background, see
 
 ## Audit (Horton)
 
-Ocap systems are anonymous by default — a reference carries no "who."
+OCap systems are anonymous by default — a reference carries no "who."
 [Horton](horton-audit) adds attribution by
 interposing proxy/stub pairs between mutually suspicious parties. Each proxy
 logs outgoing messages tagged with the sender's identity; each stub logs

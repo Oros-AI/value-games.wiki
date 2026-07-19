@@ -5,7 +5,7 @@ HotSec '07
 
 ## Abstract
 
-Ocap systems excel at *proactive* control — delegating narrow authority so
+OCap systems excel at *proactive* control — delegating narrow authority so
 damage is limited by construction. But their anonymous bearer-right semantics
 seem to rule out *reactive* control: you can't tell who to blame when something
 goes wrong. This has been a standing criticism of the ocap paradigm since the
