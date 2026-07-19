@@ -14,6 +14,10 @@ This fits the project's story-driven plan: people choose stakeholder outcomes an
 
 Garden's operating model is compatible with the project's [object-capability architecture](gov-arch-w-ocaps): routine work uses a bot identity and forks; carrying approved work upstream under a maintainer's identity requires a separately authorized *ferry*. Application code still needs explicit capability review.
 
+## Contributing a host
+
+The project can contribute a host and its inference capacity to Garden's shared resource pool. [vattr97 issue #17](https://github.com/dckc/vattr97/issues/17) tracks that contribution; Garden's [turnkey-host issue #44](https://github.com/kriskowal/garden/issues/44) documents the current onboarding path. Credentials must remain host-specific and revocable: inference credentials belong to the host contributor, while Garden access uses a short-lived, repository-scoped bot credential delivered separately from the host image and configuration.
+
 ## How to use it
 
 1. File a bounded issue on [`kriskowal/garden`](https://github.com/kriskowal/garden/issues) with the target repository, story, acceptance tests, constraints, and exclusions.
