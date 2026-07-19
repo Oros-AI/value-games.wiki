@@ -1,0 +1,20 @@
+**Navigation**
+
+* [[Home]]
+* Governance
+  * [[Milestones|value-stakeholders-milestones]]
+  * [[Governance Architecture with Endo Object Capabilities|gov-arch-w-ocaps]]
+  * [[IBIS]]
+  * [[Garden Development Resource|Garden-Development-Resource]]
+* Endo / object capabilities
+  * [[Capability Patterns and Endo|capability-patterns-and-endo]]
+  * [[Dr. SES|dr-ses]]
+  * [[ERTP|ertp]]
+  * [[Horton audit|horton-audit]]
+  * [[Pet Dæmon|pet-daemon]]
+  * [[Remotable|remotable]]
+  * [[Smart contracts|smart-contract]]
+* Retrospectives and source material
+  * [[RChain DBR retrospective|rchain-dbr-retro]]
+  * [[GPC storytelling and test cases|StoryTellingAndTestCases]]
+  * [[GRDDL schedule retrospective|2007-07-20-grddl-retro]]

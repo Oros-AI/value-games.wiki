@@ -54,12 +54,12 @@ a Charlie URL: you're sending a capability reference through an existing
 bearer channel.
 
 For background, see
-[capability-patterns-and-endo.md](endo-ocaps/capability-patterns-and-endo.md).
+[[Capability Patterns and Endo|capability-patterns-and-endo]].
 
 ## Audit (Horton)
 
 Ocap systems are anonymous by default — a reference carries no "who."
-[Horton](endo-ocaps/horton-audit.md) adds attribution by
+[[Horton|horton-audit]] adds attribution by
 interposing proxy/stub pairs between mutually suspicious parties. Each proxy
 logs outgoing messages tagged with the sender's identity; each stub logs
 incoming messages tagged with the recipient's. Sealer/unsealer gift-wrapping
