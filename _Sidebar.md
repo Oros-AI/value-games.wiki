@@ -9,14 +9,14 @@
   * [[IBIS]]
   * [[Garden Development Resource|Garden-Development-Resource]]
 * Endo / object capabilities
+  * [[Actor Model as a Party Game|actor-model-party-game]]
   * [[Capability Patterns and Endo|capability-patterns-and-endo]]
   * [[Dr. SES|dr-ses]]
+  * [[Remotable|remotable]]
   * [[ERTP|ertp]]
+  * [[Smart contracts|smart-contract]]
   * [[Horton audit|horton-audit]]
   * [[Pet Dæmon|pet-daemon]]
-   * [[Remotable|remotable]]
-   * [[Smart contracts|smart-contract]]
-   * [[Actor Model as a Party Game|actor-model-party-game]]
 * Retrospectives and source material
   * [[RChain DBR retrospective|rchain-dbr-retro]]
   * [[GPC storytelling and test cases|StoryTellingAndTestCases]]
