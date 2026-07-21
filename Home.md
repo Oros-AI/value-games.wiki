@@ -13,8 +13,8 @@ Design questions can be developed and preserved using [[IBIS]], while the
 [[Garden Development Resource|Garden-Development-Resource]] offers a supervised
 way to turn approved stories and designs into tested, reviewable changes.
 
-* **endo-ocaps/**
-  * [[Capability Patterns and Endo|capability-patterns-and-endo]] · [[Dr. SES|dr-ses]] · [[ERTP|ertp]] · [[Horton audit|horton-audit]] · [[Pet Dæmon|pet-daemon]] · [[Remotable|remotable]] · [[Smart contracts|smart-contract]]
+   * **endo-ocaps/**
+   * [[Capability Patterns and Endo|capability-patterns-and-endo]] · [[Dr. SES|dr-ses]] · [[ERTP|ertp]] · [[Horton audit|horton-audit]] · [[Pet Dæmon|pet-daemon]] · [[Remotable|remotable]] · [[Smart contracts|smart-contract]] · [[Actor Model as a Party Game|actor-model-party-game]]
 * **gpc-dev/**
   * [[Storytelling and test cases|StoryTellingAndTestCases]]
   * [Setting up project tracking with Trac, hg, and a little help from my friends on freenode](https://www.madmode.com/2010/08/setting-up-project-tracking-with-trac.html)

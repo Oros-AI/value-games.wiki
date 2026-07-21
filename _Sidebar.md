@@ -14,8 +14,9 @@
   * [[ERTP|ertp]]
   * [[Horton audit|horton-audit]]
   * [[Pet Dæmon|pet-daemon]]
-  * [[Remotable|remotable]]
-  * [[Smart contracts|smart-contract]]
+   * [[Remotable|remotable]]
+   * [[Smart contracts|smart-contract]]
+   * [[Actor Model as a Party Game|actor-model-party-game]]
 * Retrospectives and source material
   * [[RChain DBR retrospective|rchain-dbr-retro]]
   * [[GPC storytelling and test cases|StoryTellingAndTestCases]]
