@@ -262,4 +262,4 @@ Endo's `E()` (eventual send) maps directly: `E(alice).greet(bob)` is "hand a mes
 
 Vats are the rooms of the party — groups of actors that share a floor (event loop). Cross-vat messages are slower (delivered by courier). In-vat messages are instant (hand-delivered across the table).
 
-The party game is not a simplification of the actor model — **it is the actor model**. Carl Hewitt's 1973 definition: "A universal primitive for concurrent computation" composed of "active objects" that communicate by message passing, create more actors, and encapsulate private state. And the OCap discipline is the recognition that in such a world, every reference is a right.
+The party game is not a simplification of the actor model — **it is the actor model**. Carl Hewitt's [1973 definition](https://en.wikipedia.org/wiki/Actor_model): "A universal primitive for concurrent computation" composed of "active objects" that communicate by message passing, create more actors, and encapsulate private state. And the OCap discipline is the recognition that in such a world, every reference is a right.
