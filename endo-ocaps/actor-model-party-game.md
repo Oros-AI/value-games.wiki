@@ -65,6 +65,36 @@ bitX3kM7 = spawn {
 
 The pattern is always the same: **private notepad → receive a message → compute → optionally reply → wait**.
 
+### CareTaker: Revocable Forwarding
+
+Host holds `bitX3kM7`. He wants to let a friend flip the Bit — but what if the friend turns out to be annoying? In the actor model, you can't "take back" a TrueName once you've given it. Possession *is* permission. But you can hand out a wrapper instead of the real thing.
+
+Host spawns a **CareTaker** NPC whose script holds `bitX3kM7` and forwards `flip` messages to it, until it receives `revoke`:
+
+```js
+// Host spawns this wrapper. Let's call its TrueName bitGuardK2jR
+bitGuardK2jR = spawn {
+  state = { target: bitX3kM7, alive: true }
+
+  on receive revoke():
+    state.alive = false
+
+  on receive flip():
+    if state.alive:
+      send(state.target, flip())
+    // if revoked: silent failure — authority is gone
+}
+
+// Host hands the friend the TrueName bitGuardK2jR, not bitX3kM7.
+// The friend sends flip() through it. The Bit flips.
+// Later, Host sends revoke() to bitGuardK2jR.
+// The friend's next flip() goes nowhere — the guard dropped its target.
+```
+
+The friend can also **limit** it further: they spawn *their own* CareTaker around `bitGuardK2jR` and hand that wrapper's TrueName to another guest. Now that guest has a re-revocable ability to flip the Bit. Host's revocation of `bitGuardK2jR` cascades: the guard drops its target, the friend's wrapper forwards to a dead end, and downstream wrappers have nothing to forward either.
+
+**Revocation chains**: There is no central authority. Each CareTaker is a local decision — "do I still hold the target?" — and silence propagates naturally down the chain.
+
 ## Advanced Patterns
 
 ### Facet: The Tip Jar NPC
@@ -104,7 +134,7 @@ This is the **Facet** pattern: spawn an NPC with a restricted script that leaves
 
 ### Claim Check: The Coat Room
 
-Host also spawned Alice (`aliceD4fG7`). Host sends a message to Carol with Alice's TrueName: "Alice is at the party — `aliceD4fG7`". Carol runs the coat room, so she spawns a **CoatCheck** NPC — let's call its TrueName `coatCheckM4kQ`:
+Host also spawned Alice (`aliceA1x5Y`). Host sends a message to Carol with Alice's TrueName: "Alice is at the party — `aliceA1x5Y`". Carol runs the coat room, so she spawns a **CoatCheck** NPC — let's call its TrueName `coatCheckM4kQ`:
 
 ```js
 coatCheckM4kQ = spawn {
@@ -121,39 +151,9 @@ Carol sends a message to Alice: "Here's the coat check — `coatCheckM4kQ`". Now
 
 The **Claim Check** pattern: a lightweight token representing the right to retrieve a resource. The ticket *is* the capability.
 
-### CareTaker: The Bouncer
-
-Host spawned Dave (`daveR5tH8`) and a Bouncer NPC (`bouncerMj3pQ`) who can kick people out. Host sends both TrueNames to Carol in a message: "Dave is `daveR5tH8`, bouncer is `bouncerMj3pQ` — you're in charge." Carol wants to give Dave temporary bouncer privileges, but she wants to revoke them when he leaves early.
-
-She spawns a **CareTaker** NPC — a wrapper whose script holds `bouncerMj3pQ` and forwards `kickOut` messages to it, until it receives `revoke`:
-
-```js
-// Carol spawns this wrapper. Let's call its TrueName daveBouncerW7kL
-daveBouncerW7kL = spawn {
-  state = { target: bouncerMj3pQ, alive: true }
-
-  on receive revoke():
-    state.target = null
-    state.alive = false
-
-  on receive kickOut(person):
-    if state.alive:
-      send(state.target, kickOut(person))
-    // if revoked: silent failure — authority is gone
-}
-
-// Carol hands Dave the TrueName daveBouncerW7kL, not bouncerMj3pQ.
-// When Dave leaves, Carol sends revoke() to daveBouncerW7kL.
-// Dave still holds daveBouncerW7kL, but it's useless — it dropped its target.
-```
-
-Dave can also **limit** it further: he spawns *his own* CareTaker around `daveBouncerW7kL` and hands that wrapper's TrueName to his friend Eve (spawned by Dave). Now Eve has a re-revocable capability. Carol's revocation of `daveBouncerW7kL` cascades: it drops its target, and Dave's wrapper (and in turn Eve's) find themselves forwarding to a dead end.
-
-**Revocation chains**: There is no central authority to notify. Each CareTaker is a local decision — "do I still hold the target?" — and failure propagates naturally down the chain: a message sent to a dropped target hits a dead end.
-
 ### Clock NPC: Time as an Actor
 
-If Dave wants to give Eve the bouncer power for only 10 turns, he needs a clock. In the actor model, a clock is just another NPC:
+If Host wants the Bit guard to auto-revoke after 10 turns, he needs a clock. In the actor model, a clock is just another NPC:
 
 ```js
 clockP9sL2 = spawn {
@@ -169,9 +169,9 @@ clockP9sL2 = spawn {
 }
 ```
 
-Host spawned the Clock NPC (`clockP9sL2`). Host also spawned a **Tick** NPC whose only job is sending `tick()` to the clock. He tells Dave the clock's TrueName.
+Host spawned the Clock NPC (`clockP9sL2`). Host also spawned a **Tick** NPC whose only job is sending `tick()` to the clock. He tells the friend the clock's TrueName.
 
-Dave sends `wakeMeAfter(10, revoke, daveBouncerW7kL)` to `clockP9sL2`. The clock records the alarm. After 10 `tick` messages, it sends `revoke()` to `daveBouncerW7kL`. The bouncer wrapper drops its target, and Eve's downstream wrapper stops working too — no further messages from Carol needed.
+The friend sends `wakeMeAfter(10, revoke, bitGuardK2jR)` to `clockP9sL2`. The clock records the alarm. After 10 `tick` messages, it sends `revoke()` to `bitGuardK2jR`. The guard drops its target, and any downstream wrappers stop working — no further messages from Host needed.
 
 Time is just another actor. No magic.
 
