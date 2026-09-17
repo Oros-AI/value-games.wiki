@@ -4,20 +4,20 @@ A story is a unit of customer-visible functionality — specific enough
 that a developer is confident they can build it and a customer is
 confident that if it's built, it will provide value.
 
-## Format
+## Elements
 
-Each story has four sections:
+Stories typically have several elements:
 
 **User story** — A sentence (or a few) that names the actor, what they
-do, and why. Sometimes the "As a some role, I want some goal so that
-some reason" structure fits; sometimes it doesn't.
+do, and why. Sometimes the "As a _some role_, I want _some goal_ so that
+_some reason_" structure fits; sometimes it doesn't.
 
 **Scenario** — A paragraph that starts from the world as it is right
 now (no assumed prior state unless it was established by an earlier
 story). Uses persona names, concrete artifacts
 (PR #42, `boot()`), and present tense.
 
-**Acceptance Tests** — Numbered (AT1, AT2, ...). Each is a sequence of
+**Acceptance Tests** — Each is a sequence of
 concrete steps with expected outcomes. They serve as:
 - The customer's checklist: "if these pass, the story delivers value"
 - The developer's spec: "if I make these pass, I'm done"
