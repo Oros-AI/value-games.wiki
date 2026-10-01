@@ -21,7 +21,7 @@ Done means:
   the satisfaction of a growing contributor community, or replaced it
   with something that better helps grow a contributor base.
 - We know what choices remain for scaling, hardening, and on-chain
-  anchoring, and we have a roadmap for them. Patient consent and
+  anchoring, and we have a roadmap for them. Patient consent (e.g. [#26](https://github.com/dckc/vattr97/issues/26)) and
   production healthcare deployment are deferred but architecturally
   provided for.
 
