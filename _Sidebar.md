@@ -5,6 +5,7 @@
   * [[Vision Story|vision-story]]
   * [[Stories|story-issues]]
   * [[Milestones|value-stakeholders-milestones]]
+  * [[Guardians|guardians]]
   * [[Governance Architecture with Endo Object Capabilities|gov-arch-w-ocaps]]
   * [[IBIS]]
   * [[Garden Development Resource|Garden-Development-Resource]]
