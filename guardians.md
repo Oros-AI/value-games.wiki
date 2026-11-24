@@ -10,7 +10,7 @@ In Governance Phase 1, Core Stewards also serve as the initial Guardian network.
 
 ## Domains
 
-Core Stewards, and the Guardians who certify work in their area, are organized by domain. Four are active in Governance Phase 1:
+Core Stewards are organized by domain, and Guardian standing is per domain: there are clinical Guardians, knowledge engineering Guardians, and so on. Four domains are active in Governance Phase 1:
 
 - Clinical
 - Knowledge Engineering
@@ -27,4 +27,4 @@ Two more become active as the ecosystem scales: Policy, Consent & Open Source; a
 
 ## Who qualifies
 
-Guardian standing is earned, so it should rest on evidence others can check. A skill claim, such as Clinical Informatics or Software Architecture, links to its evidence (commits, publications, reviews), and peers endorse the claim. [Issue #3](https://github.com/dckc/vattr97/issues/3) explores a trust metric over such endorsements, in the tradition of Advogato's peer certification.
+Guardian standing is earned, so it should rest on evidence others can check. A contributor claims a skill in a domain, such as Clinical Informatics, and links it to evidence (commits, publications, reviews); peers endorse or dispute the claim. A contributor's standing as a Guardian in that domain is a function of those endorsements, weighted by the endorsers' own standing, starting from the Core Stewards as seeds. [Issue #3](https://github.com/dckc/vattr97/issues/3) explores such a trust metric, in the tradition of Advogato's peer certification.
