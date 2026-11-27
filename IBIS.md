@@ -7,19 +7,32 @@ The [Information Based Issue System (IBIS)](https://en.wikipedia.org/wiki/Issue-
 The format uses an outline, with initial characters to indicate whether a given paragraph is an **issue**, a **position** on an issue, an **argument** for or against a position, etc.
 
 
-| Symbol  | Meaning  |
-| :---: | :---- |
-| **?** | An issue to be considered |
-| **?\!** | A resolved issue |
-| **?\~** | A tentatively resolved issue or an issue that is still open but that has a fallback position  |
-| **:** | A position (on an issue). Multiple positions on the same issue are not necessarily mutually exclusive  |
-| **:+** | An accepted position |
-| **:-** | A rejected position |
-| **:\~+** | A position that is tentatively accepted or that is a fallback position for an issue |
-| **\+** | A pro: an argument in favor of a position |
-| **\-**  | A con: an argument against a position |
-| **\!** | A to-do for an element |
-| **.** | A comment for an element |
+| Symbol | Emoji | Meaning |
+| :---: | :---: | :---- |
+| **?** | ❓ | An issue to be considered |
+| **?\!** | ✅ | A resolved issue |
+| **?\~** | ❓🔶 | A tentatively resolved issue or an issue that is still open but that has a fallback position  |
+| **:** | 💡 | A position (on an issue). Multiple positions on the same issue are not necessarily mutually exclusive  |
+| **:+** | 👍 | An accepted position |
+| **:-** | 👎 | A rejected position |
+| **:\~+** | 🔶 | A position that is tentatively accepted or that is a fallback position for an issue |
+| **\+** | ➕ | A pro: an argument in favor of a position |
+| **\-** | ➖ | A con: an argument against a position |
+| **\!** | 📌 | A to-do for an element |
+| **.** | 💬 | A comment for an element |
+
+## Emoji style
+
+The symbols read well in a fenced block, but links don't render there. In emoji style, each element is a list item led by its emoji, so sources can be linked on the line they support, and nesting is the list's own:
+
+- ❓ 1. How should we test our software?
+  - 🔶 1a. Use tape.
+    - ➕ It's what we currently use.
+    - ➖ It doesn't have code coverage.
+  - 👍 1b. Use [test262](https://github.com/tc39/test262).
+    - ➕ It's required for JS standards testing.
+
+Agents follow the [ibis-design skill](https://git.inference.coop/dckc/mad-skills/src/branch/main/ibis-design/SKILL.md).
 
 ## **Notes**
 
