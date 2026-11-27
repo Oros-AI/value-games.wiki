@@ -4,7 +4,7 @@
 
 An idle Durable Object leaves memory within seconds to minutes (10 s to hibernate, 70–140 s to evict). A hibernatable WebSocket stays connected, but the in-memory tables of a Cap'n Web or OCapN session over it don't survive unless the app saves them. So references to and from a DO's objects can break often, not just on a rare crash. This [IBIS](../IBIS.md) collects the positions taken so far: in an Oct 27–28, 2026 chat, in cf-fun1's design docs, and in capsite toybox commits.
 
-### ❓ 1. When a Durable Object is evicted, how do references to and from its objects come back?
+### ✅ 1. When a Durable Object is evicted, how do references to and from its objects come back?
 
 - 💬 persistence is orthogonal: in OCapN a reference lives as long as its session, and the peer must explicitly share more to reach the object again
 - 💬 positions overlap: 1a is the floor the rest build on; 1d can mint 1b-style locators; 1g removes the question for one side's restarts
@@ -42,7 +42,7 @@ An idle Durable Object leaves memory within seconds to minutes (10 s to hibernat
   - ➕ "live fast, die young and leave a good-looking corpse": periodically destructing short-lived vats reclaims the disk [Waterken upgrade]
   - ➖ didn't seem to work well for long-lived assets and rights
   - ➖ someone back after a month may find key things effectively deleted, if anything ever expires
-- 💡 1f. Kernel plus virtual objects: a swingset-like kernel under the vats; durable objects are virtual and the kernel does the GC.
+- 👍 1f. Kernel plus virtual objects: a swingset-like kernel under the vats; durable objects are virtual and the kernel does the GC.
   - ➕ proven in production: a promise resolved after ~56 days, with human processes in the loop
   - ➕ ephemeral objects that don't survive a restart simply break their promises
   - ➖ swingset's comms vat, for going beyond the kernel, was too messy for production; e.g. no cost recovery for promises
