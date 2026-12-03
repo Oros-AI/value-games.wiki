@@ -21,7 +21,17 @@ The defining characteristic is that the *behavior of the software itself* enforc
 
 Before blockchain, all these smart contracts relied on a **trusted intermediary** (eBay, Amazon, etc.) to run the enforcing software. Blockchain replaces that intermediary with replicated execution across independent machines. But even on blockchain, the smart contract pattern remains the same — and object-capability discipline makes those contracts safer by construction, eliminating reentrancy hazards and ambient authority.
 
+## Rules of a Game
+
+Miller, Morningstar, and Frantz looked at capability security as a vast multi-player game:
+
+> During a player's turn in a board game, the state of the board constrains what moves that player may make.
+
+A move is handing over a reference. Alice can introduce Bob to Carol only if she already has references to both and chooses to; afterwards, Bob can introduce Carol to others. A smart contract adds rules of its own, and the program is the referee.
+
 ## Sources
+
+- Miller, Morningstar, and Frantz, *Capability-based Financial Instruments*, Financial Cryptography 2000, "Game Rules" perspective: [http://www.erights.org/elib/capability/ode/overview.html#perspective-game](http://www.erights.org/elib/capability/ode/overview.html#perspective-game)
 
 - FreightWaves, *Smart contracts bringing the world economy online* (May 10, 2019), quoting Tribble at the BiTA Spring Symposium: [https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online](https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online)
 - Agoric slide deck, *Trains, Hotels, and Async* (Feb 2019), slide titled "What is a smart contract?": [https://papers.agoric.com/assets/slides/async-train-hotel.pdf](https://papers.agoric.com/assets/slides/async-train-hotel.pdf)
