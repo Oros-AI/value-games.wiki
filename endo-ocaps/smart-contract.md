@@ -1,39 +1,40 @@
-# Dean Tribble's Smart Contract Definition
+# Smart Contract: the Program Enforces the Terms
 
-> A contract-like agreement, expressed in code, where the behavior of the program enforces the terms of the contract.
+Nick Szabo's 1997 example is a vending machine: it escrows the drink and the money and swaps them only when both are present, so neither side needs a court. Miller and Stiegler's definition:
 
--- Dean Tribble, CEO of Agoric
+> "In smart contracts, a software program is the operational embodiment of a contract, where the program's behavior enforces the terms of the contract, or at least raises the cost of violating the contract."
+> — [The Digital Path: Smart Contracts and the Third World](http://www.erights.org/talks/pisa/paper/#smart-contracts), Miller and Stiegler, 2003
 
-This definition is architecture-neutral: it does **not** mention blockchain. It frames smart contracts as a pattern of *software-enforced agreement between multiple parties* — the kind of cooperation that object-capability discipline enables without ambient authority.
+Dean Tribble, then CEO of Agoric, gave nearly the same one in 2019: "a contract-like agreement, expressed in code, where the behavior of the program enforces the terms of the contract" ([FreightWaves](https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online), May 2019). Neither mentions blockchain.
 
-## Canonical Examples
+## Smart Contracts Predate Blockchain
 
-Dean Tribble consistently gives the following as smart-contract businesses predating blockchain, where a trusted third party runs the enforcing software:
+Tribble's examples: eBay, Amazon, PayPal, Airbnb, Uber, StubHub. A trusted third party runs software that enforces the terms between strangers, and only a tiny fraction of transactions escalate to people. Blockchain replaces the third party with replicated execution; the pattern is the same.
 
-- **eBay** — software mediates bids, payments, and dispute resolution between buyers and sellers
-- **Amazon** — software orchestrates listings, payment, fulfillment, and returns
-- **Vending machines** — the mechanical/software system enforces the exchange: insert money + select item → receive product
-- **PayPal, Venmo, Airbnb, Uber, Lyft, StubHub** — all businesses where software enforces the terms of a contract-like arrangement between strangers who would not otherwise cooperate
+## Ocaps Bound What a Contract Can Reach
 
-The defining characteristic is that the *behavior of the software itself* enforces the terms — no human intermediary needed for the standard case. Only a tiny fraction of transactions escalate to human dispute resolution.
+A contract holds only the references it was handed. Communicating event loops with eventual send rule out reentrancy: each message runs in its own turn, so no call re-enters a contract partway through an update.
 
-## Relation to OCaps
+Miller, Morningstar, and Frantz cast capability security as a multi-player game: "During a player's turn in a board game, the state of the board constrains what moves that player may make." A move is a message to an object you hold, possibly carrying references. A smart contract adds rules of its own, and the program is the referee.
 
-Before blockchain, all these smart contracts relied on a **trusted intermediary** (eBay, Amazon, etc.) to run the enforcing software. Blockchain replaces that intermediary with replicated execution across independent machines. But even on blockchain, the smart contract pattern remains the same — and object-capability discipline makes those contracts safer by construction, eliminating reentrancy hazards and ambient authority.
+## Split Contracts: Code for the Usual Case, People for Disputes
 
-## Rules of a Game
+Code can't say everything prose can, so Miller and Stiegler split the contract:
 
-Miller, Morningstar, and Frantz looked at capability security as a vast multi-player game:
+> "Between the poles of fully human contracts and fully automated contracts is a spectrum of arrangements we call split contracts -- the contract is split between automated and non-automated parts."
 
-> During a player's turn in a board game, the state of the board constrains what moves that player may make.
+Their example: an automated game, adequate if no dispute arises; prose saying what the game could not; and an agreed arbiter who reads it. Declaring a dispute "is only another move in the game, and the arbiter is only another player." Seen from the paper side, the prose as the arbiter reads it is the real contract, and the game handles the usual case. AMIX, the first smart contracting system, already worked this way. Tribble calls it a hybrid smart contract: "The code portions are enforced by the smart contract system, while the prose portions are enforced by people."
 
-A move is handing over a reference. Alice can introduce Bob to Carol only if she already has references to both and chooses to; afterwards, Bob can introduce Carol to others. A smart contract adds rules of its own, and the program is the referee.
+Contracts also split by layers: a mortgage's logic can be fully automated while the collateral is only what local law lets the owner pledge.
 
 ## Sources
 
-- Miller, Morningstar, and Frantz, *Capability-based Financial Instruments*, Financial Cryptography 2000, "Game Rules" perspective: [http://www.erights.org/elib/capability/ode/overview.html#perspective-game](http://www.erights.org/elib/capability/ode/overview.html#perspective-game)
-
-- FreightWaves, *Smart contracts bringing the world economy online* (May 10, 2019), quoting Tribble at the BiTA Spring Symposium: [https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online](https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online)
-- Agoric slide deck, *Trains, Hotels, and Async* (Feb 2019), slide titled "What is a smart contract?": [https://papers.agoric.com/assets/slides/async-train-hotel.pdf](https://papers.agoric.com/assets/slides/async-train-hotel.pdf)
-- The New Stack, *Is JavaScript the Future of Smart Contracts?* (Feb 15, 2022), interview with Tribble: [https://thenewstack.io/is-javascript-the-future-of-smart-contracts](https://thenewstack.io/is-javascript-the-future-of-smart-contracts)
-- CryptoNews podcast Ep. 302, *Dean Tribble on Distributed Systems, JavaScript in Crypto, MetaMask Snaps, and Institutional Adoption of DeFi* (Jan 23, 2024), full transcript: [https://cryptonews.com/exclusives/dean-tribble-ceo-of-agoric-on-distributed-systems-javascript-in-crypto-metamask-snaps-and-institutional-adoption-of-defi-ep-302](https://cryptonews.com/exclusives/dean-tribble-ceo-of-agoric-on-distributed-systems-javascript-in-crypto-metamask-snaps-and-institutional-adoption-of-defi-ep-302)
+- [Dean Tribble on Distributed Systems, JavaScript in Crypto, MetaMask Snaps, and Institutional Adoption of DeFi](https://cryptonews.com/exclusives/dean-tribble-ceo-of-agoric-on-distributed-systems-javascript-in-crypto-metamask-snaps-and-institutional-adoption-of-defi-ep-302), CryptoNews podcast Ep. 302, Jan 2024, full transcript
+- [Is JavaScript the Future of Smart Contracts?](https://thenewstack.io/is-javascript-the-future-of-smart-contracts), The New Stack, Feb 2022, interview with Tribble
+- Morningstar, Meng Weng Wong, and Federico Ast, [Split Contracts, Comp. Law & Decentralized Arbitration](https://foresight.org/resource/split-contracts-comp-law-decentralized-arbitration-chip-morningstar-meng-weng-federico-ast/), Foresight Institute salon, May 2021
+- [Smart contracts bringing the world economy online](https://www.freightwaves.com/news/smart-contracts-bringing-the-world-economy-online), FreightWaves, May 2019, on Tribble's talk at the BiTA Spring Symposium
+- [Trains, Hotels, and Async](https://papers.agoric.com/assets/slides/async-train-hotel.pdf), Agoric slides, Feb 2019, slide "What is a smart contract?"
+- Miller and Stiegler, [The Digital Path: Smart Contracts and the Third World](http://www.erights.org/talks/pisa/paper/), in *Markets, Information and Communication: Austrian Perspectives on the Internet Economy*, Routledge, 2003; split contracts in [Incorporating Human Language, Perception, and Judgment](http://www.erights.org/talks/pisa/paper/#human)
+- Miller, Morningstar, and Frantz, [Capability-based Financial Instruments: Game Rules](http://www.erights.org/elib/capability/ode/overview.html#perspective-game), Financial Cryptography 2000
+- Nick Szabo, [Formalizing and Securing Relationships on Public Networks](https://firstmonday.org/ojs/index.php/fm/article/view/548), First Monday, Sep 1997
+- John Walker, [Understanding AMIX](https://www.fourmilab.ch/autofile/www/chapter2_76.html), *The Autodesk File*, 1989 (4th edition 1994)
