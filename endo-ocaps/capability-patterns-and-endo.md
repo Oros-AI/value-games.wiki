@@ -15,10 +15,10 @@ See [OCap Discipline](https://github.com/dckc/awesome-ocap/wiki/OCap-Discipline)
 An intermediary that exposes a restricted subset of a powerful object's interface. E.g., a `DepositFacet` for a `Purse` allows deposits but not withdrawals or balance queries. See [wiki/Facet](https://github.com/dckc/awesome-ocap/wiki/Facet).
 
 ### CareTaker (Revocable Capability)
-Wraps a capability such that the grantor can revoke access later. In Endo/Hardened JS: `Proxy.revocable()`. In E's Walnut: a forwarder that nulls its target on `revoke()`. The CareTaker pattern is essential for governance — stewards' authority can be revoked when roles change. See [wiki/CareTaker](https://github.com/dckc/awesome-ocap/wiki/CareTaker).
+Wraps a capability such that the grantor can revoke access later: a forwarder that delegates to its target until `revoke()` drops it. `Proxy.revocable()` looks similar but is shallow: anything obtained through the proxy, such as a returned object or facet, survives revocation. Revoking deep authority needs a membrane, or forwarder methods that never return raw authority. The CareTaker pattern is essential for governance — stewards' authority can be revoked when roles change. See [wiki/CareTaker](https://github.com/dckc/awesome-ocap/wiki/CareTaker).
 
 ### Sealer/Unsealer
-Like a public-key encryption pair for capabilities: seal creates an inert box; only the matching unsealer can retrieve the original. Used to share *identification* of a powerful object without sharing *authority* over it. See [wiki/SealerUnsealer](https://github.com/dckc/awesome-ocap/wiki/SealerUnsealer) and `vattr97`'s `src/sealer.ts`.
+Like a public-key encryption pair for capabilities: seal creates an inert box; only the matching unsealer can retrieve the original. Used to share *identification* of a powerful object without sharing *authority* over it. See [wiki/SealerUnsealer](https://github.com/dckc/awesome-ocap/wiki/SealerUnsealer) and [ertp-books/src/sealer.ts](https://github.com/dckc/value-games/blob/main/packages/ertp-books/src/sealer.ts).
 
 ### ClaimCheck
 A lightweight token representing the right to retrieve a larger payload later. Analogous to a coat-check ticket. See [wiki/ClaimCheck](https://github.com/dckc/awesome-ocap/wiki/ClaimCheck).
@@ -43,9 +43,9 @@ Bearer tokens are a pragmatic concession to environments that lack object-capabi
 
 Hardened JavaScript (aka SES) is what makes the ocap discipline enforceable at runtime. Three primitives do the work:
 
-- `lockdown()` — freezes all built-in prototypes, removes ambient authority
+- `lockdown()` — hardens the shared intrinsics (`Object.prototype`, `Array.prototype`, …) so no code can tamper with them. It does not remove host globals such as `fetch` from the start compartment.
 - `harden()` — deep-freezes an object graph so its interfaces are immutable
-- `Compartment` — a sandbox for evaluating code with controlled endowments
+- `Compartment` — evaluates code with its own globals: only the endowments you choose, plus the hardened intrinsics. Confinement comes from here, not from `lockdown()`. Inside a new compartment, `Date.now()` and `Math.random()` throw unless endowed.
 
 ### The Maker Pattern: `makeCounter`
 
@@ -141,11 +141,7 @@ A purse is closely held — only its owner can withdraw. But its `DepositFacet` 
 
 ### Hardened JavaScript (SES)
 
-Three primitives enforce the ocap discipline at runtime:
-
-- `lockdown()` — freezes all built-in prototypes, removes ambient authority (e.g., `Date.now()` is available but the constructor is frozen; no global `fetch`, no `require`).
-- `harden()` — deep-freezes an object graph so its interfaces are immutable and cannot be tampered with.
-- `Compartment` — a sandbox for evaluating code with a controlled set of endowments. Each compartment has its own global scope and can only reach what is explicitly injected.
+Endo builds on the [Hardened JavaScript primitives above](#hardened-javascript--the-foundation). Untrusted code reaches only what its compartment is endowed with:
 
 ```js
 import 'ses';
@@ -168,11 +164,11 @@ Objects shared across vats are *remotables*, created with `Far()` or `makeExo()`
 const result = E(counter).incr();  // returns a promise
 ```
 
-`E(obj).method(args)` sends a message asynchronously to `obj`, which may be local or in another vat. Messages are delivered in FIFO order per-object. On a promise, `.then()` is pipelined — the message is forwarded when the promise resolves.
+`E(obj).method(args)` sends a message asynchronously to `obj`, which may be local or in another vat. Messages are delivered in FIFO order per-object. `E()` also works on a promise, so `E(E(x).foo()).bar()` sends `bar` toward the result of `foo` without waiting for it: promise pipelining saves a round trip. `.then()`, by contrast, waits for the result to come back.
 
 ### OCapN
 
-The OCapN protocol extends capabilities over the network. It provides secure, promise-pipelined RPC between vats on different machines, using CapTP as the transport.
+The OCapN protocol extends capabilities over the network. CapTP is its messaging protocol: secure, promise-pipelined RPC between vats on different machines. Netlayers sit below it as transports.
 
 ### Why Endo for Governance
 
